@@ -1,0 +1,11 @@
+# Codex CLI configuration for the VideoRSI director served locally by scripts/serve_director.sh.
+# Copy it to $CODEX_HOME/config.toml (see README.md).
+model_provider = "videorsi"
+model = "videorsi-director"
+model_reasoning_effort = "xhigh"
+model_context_window = 131072
+
+[model_providers.videorsi]
+name = "VideoRSI director (local vLLM)"
+base_url = "http://127.0.0.1:8000/v1"
+wire_api = "responses"

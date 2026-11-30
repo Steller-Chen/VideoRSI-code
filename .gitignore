@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+models/
+outputs/
+*.partial.mp4
+*.safetensors
+*.ckpt
+*.pt
+*.bin

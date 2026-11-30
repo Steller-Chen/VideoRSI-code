@@ -1,0 +1,34 @@
+VideoRSI
+
+This product includes software derived from CodeVideoModel
+(https://github.com/code-video-model/CodeVideoModel), developed by the Code Video Model Team
+and licensed under the Apache License, Version 2.0.
+
+Files taken from CodeVideoModel and changes made to them:
+
+- videorsi/video.py              copied from cvm/video.py; unchanged.
+- videorsi/__init__.py           copied from cvm/__init__.py; package renamed to `videorsi`,
+                                 model names of the upstream scene and image services removed, comments added.
+- videorsi/program.py            derived from cvm/program.py; the director runs as a Codex CLI session with
+                                 the VideoRSI harness (harness/); anchor/variant pairs removed.
+- inference/generate_program.py  derived from inference/generate_threejs.py; Codex options added.
+- inference/generate_video.py    imports changed from `cvm` to `videorsi`; otherwise unchanged.
+- inference/render.py            unchanged.
+- templates/index.html           unchanged.
+- harness/camera_contract.md     copied from prompts/camera_contract.md; unchanged.
+- harness/program.agent.md,
+  harness/program.md,
+  harness/program_header.md,
+  harness/program_contract.md    derived from the files of the same name in prompts/; rewritten by VideoRSI.
+- download_h3.py                 unchanged.
+- configs/h3_checkpoint.json     unchanged.
+- prompts/reference.txt          unchanged.
+- requirements.txt               unchanged apart from comments.
+
+New in this repository: harness/skills/ (plan worksheet and 4D self-check), inference/generate_reference_local.py,
+configs/codex.toml, scripts/serve_director.sh, README.md, NOTICE.
+
+vendor/three.module.js is Three.js r160, copyright three.js authors, MIT License (vendor/LICENSE.threejs).
+
+examples/ (scene programs, proxy videos, reference images and prompts) is new in this repository and
+is licensed under CC BY 4.0 (examples/LICENSES/CC-BY-4.0.txt).
