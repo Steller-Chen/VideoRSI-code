@@ -3,12 +3,8 @@
 <p align="center"><b>Verifiable Self-Improvement for Code-to-Video Generation</b></p>
 
 <p align="center">
-Cheng Chen<sup>1,2</sup> · Yi Tan<sup>1</sup> · Tianrun Chen<sup>4,5</sup> · Qi Guo<sup>6</sup> · Xinyao Liao<sup>1</sup> · Deyi Ji<sup>5,7</sup> · Qi Zhu<sup>5,7</sup> · Lanyun Zhu<sup>8</sup> · Keyu Wen<sup>9</sup> · Zhenshan Tan<sup>3</sup> · Guosheng Lin<sup>1</sup> · Fayao Liu<sup>2</sup>
+Cheng Chen · Yi Tan · Tianrun Chen · Qi Guo · Xinyao Liao · Deyi Ji · Qi Zhu · Lanyun Zhu · Keyu Wen · Zhenshan Tan · Guosheng Lin · Fayao Liu
 </p>
-
-<p align="center"><sub>
-<sup>1</sup>Nanyang Technological University · <sup>2</sup>Institute of Advanced Intelligence and Computing, A*STAR · <sup>3</sup>Nanjing University of Information Science and Technology · <sup>4</sup>Zhejiang University · <sup>5</sup>Moxin Technology · <sup>6</sup>Inner Mongolia University · <sup>7</sup>University of Science and Technology of China · <sup>8</sup>Tongji University · <sup>9</sup>Fudan University
-</sub></p>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2611.38151"><img src="https://img.shields.io/badge/arXiv-2611.38151-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
