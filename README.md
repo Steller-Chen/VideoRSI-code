@@ -1,10 +1,56 @@
-# VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation
+<h1 align="center">VideoRSI</h1>
 
-[Project page](https://steller-chen.github.io/VideoRSI/)
+<p align="center"><b>Verifiable Self-Improvement for Code-to-Video Generation</b></p>
+
+<p align="center">
+Cheng Chen<sup>1,2</sup> · Yi Tan<sup>1</sup> · Tianrun Chen<sup>4,5</sup> · Qi Guo<sup>6</sup> · Xinyao Liao<sup>1</sup> · Deyi Ji<sup>5,7</sup> · Qi Zhu<sup>5,7</sup> · Lanyun Zhu<sup>8</sup> · Keyu Wen<sup>9</sup> · Zhenshan Tan<sup>3</sup> · Guosheng Lin<sup>1</sup> · Fayao Liu<sup>2</sup>
+</p>
+
+<p align="center"><sub>
+<sup>1</sup>Nanyang Technological University · <sup>2</sup>Institute of Advanced Intelligence and Computing, A*STAR · <sup>3</sup>Nanjing University of Information Science and Technology · <sup>4</sup>Zhejiang University · <sup>5</sup>Moxin Technology · <sup>6</sup>Inner Mongolia University · <sup>7</sup>University of Science and Technology of China · <sup>8</sup>Tongji University · <sup>9</sup>Fudan University
+</sub></p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2611.38151"><img src="https://img.shields.io/badge/arXiv-2611.38151-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
+  <a href="https://steller-chen.github.io/VideoRSI/"><img src="https://img.shields.io/badge/Project-Page-1f6feb?logo=googlechrome&logoColor=white" alt="Project page"></a>
+  <a href="https://steller-chen.github.io/VideoRSI/#film"><img src="https://img.shields.io/badge/Short%20film-Manual%20Override-111111?logo=youtube&logoColor=white" alt="Short film"></a>
+  <a href="https://huggingface.co/papers/2611.38151"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Paper-Hugging%20Face-ffcc4d" alt="Hugging Face paper"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-3da639" alt="License"></a>
+</p>
+
+https://github.com/user-attachments/assets/c3c42177-bfe7-43af-a5e6-2b1a8f6ff1fa
+
+<p align="center"><i><b>Manual Override</b>, a short film directed by VideoRSI. Every shot is a 3D scene program written by the director, then rendered by a video model.</i><br><sub>Sound on. In full quality (1080p) on the <a href="https://steller-chen.github.io/VideoRSI/#film">project page</a>.</sub></p>
+
+## News
+
+- **2026-12-01**: Paper on [arXiv](https://arxiv.org/abs/2611.38151) and code released. The director weights will follow on Hugging Face.
+
+## Overview
+
+<p align="center"><img src="assets/teaser.jpg" width="100%" alt="Final videos from the Base director, VideoRSI and GPT-6.1, four frames per row."></p>
+
+<p align="center"><sub>Final videos, four frames per row. Rows 1–2: the Base director (Qwen3.8-27B) lets the bicycle wheel clip through the bridge; VideoRSI does not. Rows 3–5: Base builds wrong walls and its camera fails to sweep around the gallery and look into the rear room; VideoRSI follows this move, more closely than GPT-6.1.</sub></p>
+
+VideoRSI is a video director that writes code. For each prompt it writes a 3D scene program, which is rendered
+into a proxy video; a video model then turns the proxy into the final, realistic video. The video model keeps the
+proxy's layout, motion and camera, so a mistake in the program, such as a wheel passing through the bridge or a
+camera that never reaches the room it was asked to show, ends up in the video. A VLM judge looking at the frames
+often misses these mistakes.
+
+VideoRSI checks the program itself, in 4D. It runs each scene program, tracks every object and the camera over
+time, and checks geometric plausibility, camera control, motion readability and spatial grounding. The director
+then learns only from scenes that pass: it is fine-tuned on its own verified scenes (the weights), and its
+harness evolves under the same checks (the workflow). The resulting 27B director builds more plausible scenes
+and follows camera instructions more closely, approaching GPT-6.1.
+
+<p align="center"><img src="assets/method.jpg" width="100%" alt="VideoRSI overview: executable 4D verification and verifier-guided self-improvement."></p>
+
+## How it works
 
 VideoRSI turns a text prompt into a video through an executable 3D scene. A director model
 writes a Three.js scene program for the prompt and checks it with an executable 4D self-check; the program is
-rendered into an untextured **proxy video** that lays out the scene's geometry, motion and camera; a video
+rendered into a **proxy video** that lays out the scene's geometry, motion and camera; a video
 model then generates the final video guided by it.
 
 ```
@@ -202,6 +248,17 @@ python -m inference.generate_video \
   --keep-steps 10 \
   --seed 50 \
   --output outputs/$(basename $EX).mp4
+```
+
+## Citation
+
+```bibtex
+@article{chen2026videorsi,
+  title   = {VideoRSI: Verifiable Self-Improvement for Code-to-Video Generation},
+  author  = {Chen, Cheng and Tan, Yi and Chen, Tianrun and Guo, Qi and Liao, Xinyao and Ji, Deyi and Zhu, Qi and Zhu, Lanyun and Wen, Keyu and Tan, Zhenshan and Lin, Guosheng and Liu, Fayao},
+  journal = {arXiv preprint arXiv:2611.38151},
+  year    = {2026}
+}
 ```
 
 ## License and acknowledgements
