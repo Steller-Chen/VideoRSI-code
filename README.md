@@ -11,6 +11,7 @@ Cheng Chen · Yi Tan · Tianrun Chen · Qi Guo · Xinyao Liao · Deyi Ji · Qi Z
   <a href="https://steller-chen.github.io/VideoRSI/"><img src="https://img.shields.io/badge/Project-Page-1f6feb?logo=googlechrome&logoColor=white" alt="Project page"></a>
   <a href="https://steller-chen.github.io/VideoRSI/#film"><img src="https://img.shields.io/badge/Short%20film-Manual%20Override-111111?logo=youtube&logoColor=white" alt="Short film"></a>
   <a href="https://huggingface.co/papers/2611.38151"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Paper-Hugging%20Face-ffcc4d" alt="Hugging Face paper"></a>
+  <a href="https://www.modelscope.cn/models/cheng021/VideoRSI-Director-27B"><img src="https://img.shields.io/badge/ModelScope-Director%2027B-624aff" alt="ModelScope model"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-3da639" alt="License"></a>
 </p>
 
@@ -20,7 +21,8 @@ https://github.com/user-attachments/assets/c3c42177-bfe7-43af-a5e6-2b1a8f6ff1fa
 
 ## News
 
-- **2026-12-01**: Paper on [arXiv](https://arxiv.org/abs/2611.38151) and code released. The director weights will follow on Hugging Face.
+- **2026-12-02**: Director weights released on [ModelScope](https://www.modelscope.cn/models/cheng021/VideoRSI-Director-27B).
+- **2026-12-01**: Paper on [arXiv](https://arxiv.org/abs/2611.38151) and code released.
 
 ## Overview
 
@@ -92,11 +94,12 @@ python -m pip install vllm==0.32.0
 
 Weights are not included. Put them anywhere; the paths below are placeholders.
 
-**VideoRSI director** (step 1), built on Qwen3.8-27B. The weights will be released on Hugging Face as
-`VideoRSI/VideoRSI-Director-27B`; then:
+**VideoRSI director** (step 1), built on Qwen3.8-27B:
+[ModelScope](https://www.modelscope.cn/models/cheng021/VideoRSI-Director-27B).
 
 ```bash
-hf download VideoRSI/VideoRSI-Director-27B --local-dir /path/to/models/VideoRSI-Director
+python -m pip install modelscope
+modelscope download --model cheng021/VideoRSI-Director-27B --local_dir /path/to/models/VideoRSI-Director
 ```
 
 **MiniMax-H3** (step 2). Downloads the pinned revision and checks it against `configs/h3_checkpoint.json`:
